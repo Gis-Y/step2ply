@@ -1,0 +1,47 @@
+#ifndef TRANS_STEP_TO_PLY_TOOL_H
+#define TRANS_STEP_TO_PLY_TOOL_H
+
+#include <iostream>
+#include <string>
+#include <cstring>
+#include <fstream>
+
+inline void printHelp() {
+        std::cout << "Usage: step2ply.exe -i <input_file_path> -o <output_file_path> [-t]" << std::endl;
+}
+
+// ���������в����ĺ���
+inline bool processCommandLine(int argc, char* argv[], std::string& inputFile, std::string& outputFile, bool& isTestMode) {
+        for (int i = 1; i < argc; ++i) {
+                if (strcmp(argv[i], "-h") == 0) {
+                        printHelp();
+                        return false;
+                }
+                else if (strcmp(argv[i], "-i") == 0 && i + 1 < argc) {
+                        inputFile = argv[++i];
+                }
+                else if (strcmp(argv[i], "-o") == 0 && i + 1 < argc) {
+                        outputFile = argv[++i];
+                }
+                else if (strcmp(argv[i], "-t") == 0) {
+                        isTestMode = true;
+                }
+        }
+
+        if (inputFile.empty() || outputFile.empty()) {
+                std::cerr << "Invalid input or output path." << std::endl;
+                printHelp();
+                return false;
+        }
+
+        // ��������ļ��Ƿ����
+        std::ifstream inFile(inputFile);
+        if (!inFile) {
+                std::cerr << "Input file does not exist: " << inputFile << std::endl;
+                return false;
+        }
+
+        return true;
+}
+
+#endif

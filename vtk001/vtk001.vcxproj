@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{B352FB70-F49A-4DE4-967C-B2469B8B2A90}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>vtk001</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>D:\VTK\lib;D:\OCC\opencascade-7.5.0\win64\vc14\lib;$(LibraryPath)</LibraryPath>
+    <ReferencePath>$(ReferencePath)</ReferencePath>
+    <IncludePath>D:\OCC\opencascade-7.5.0\inc;D:\VTK\include\vtk-9.3;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>step2ply</TargetName>
+    <LibraryPath>D:\VTK\bin;D:\VTK\lib;D:\OCC\opencascade-7.5.0\win64\vc14\lib;$(LibraryPath)</LibraryPath>
+    <ReferencePath>$(ReferencePath)</ReferencePath>
+    <IncludePath>D:\OCC\opencascade-7.5.0\inc;D:\VTK\include\vtk-9.3;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\Program Files\VTK\include\vtk-9.3;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\Program Files\VTK\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vtkChartsCore-9.3.lib;vtkCommonColor-9.3.lib;vtkCommonCore-9.3.lib;vtkCommonDataModel-9.3.lib;vtkCommonExecutionModel-9.3.lib;vtkCommonMath-9.3.lib;vtkCommonSystem-9.3.lib;vtkCommonTransforms-9.3.lib;vtkFiltersCore-9.3.lib;vtkFiltersGeneral-9.3.lib;vtkFiltersGeometry-9.3.lib;vtkFiltersHybrid-9.3.lib;vtkFiltersModeling-9.3.lib;vtkFiltersSources-9.3.lib;vtkFiltersStatistics-9.3.lib;vtkImagingCore-9.3.lib;vtkImagingFourier-9.3.lib;vtkImagingGeneral-9.3.lib;vtkImagingHybrid-9.3.lib;vtkImagingMath-9.3.lib;vtkImagingSources-9.3.lib;vtkInteractionStyle-9.3.lib;vtkInteractionWidgets-9.3.lib;vtkIOGeometry-9.3.lib;vtkIOImage-9.3.lib;vtkIOLegacy-9.3.lib;vtkIOPLY-9.3.lib;vtkIOSQL-9.3.lib;vtkIOTecplotTable-9.3.lib;vtkRenderingAnnotation-9.3.lib;vtkRenderingContext2D-9.3.lib;vtkRenderingContextOpenGL2-9.3.lib;vtkRenderingCore-9.3.lib;vtkRenderingFreeType-9.3.lib;vtkRenderingGL2PSOpenGL2-9.3.lib;vtkRenderingImage-9.3.lib;vtkRenderingLabel-9.3.lib;vtkRenderingLOD-9.3.lib;vtkRenderingOpenGL2-9.3.lib;vtkRenderingVolume-9.3.lib;vtkRenderingVolumeOpenGL2-9.3.lib;vtkViewsContext2D-9.3.lib;vtkViewsCore-9.3.lib;vtkViewsInfovis-9.3.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>
+      </AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4819;4996</DisableSpecificWarnings>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>vtkChartsCore-9.3.lib;vtkCommonColor-9.3.lib;vtkCommonCore-9.3.lib;vtkCommonDataModel-9.3.lib;vtkCommonExecutionModel-9.3.lib;vtkCommonMath-9.3.lib;vtkCommonSystem-9.3.lib;vtkCommonTransforms-9.3.lib;vtkFiltersCore-9.3.lib;vtkFiltersGeneral-9.3.lib;vtkFiltersGeometry-9.3.lib;vtkFiltersHybrid-9.3.lib;vtkFiltersModeling-9.3.lib;vtkFiltersSources-9.3.lib;vtkFiltersStatistics-9.3.lib;vtkImagingCore-9.3.lib;vtkImagingFourier-9.3.lib;vtkImagingGeneral-9.3.lib;vtkImagingHybrid-9.3.lib;vtkImagingMath-9.3.lib;vtkImagingSources-9.3.lib;vtkInteractionStyle-9.3.lib;vtkInteractionWidgets-9.3.lib;vtkIOGeometry-9.3.lib;vtkIOImage-9.3.lib;vtkIOLegacy-9.3.lib;vtkIOPLY-9.3.lib;vtkIOSQL-9.3.lib;vtkIOTecplotTable-9.3.lib;vtkRenderingAnnotation-9.3.lib;vtkRenderingContext2D-9.3.lib;vtkRenderingContextOpenGL2-9.3.lib;vtkRenderingCore-9.3.lib;vtkRenderingFreeType-9.3.lib;vtkRenderingGL2PSOpenGL2-9.3.lib;vtkRenderingImage-9.3.lib;vtkRenderingLabel-9.3.lib;vtkRenderingLOD-9.3.lib;vtkRenderingOpenGL2-9.3.lib;vtkRenderingVolume-9.3.lib;vtkRenderingVolumeOpenGL2-9.3.lib;vtkViewsContext2D-9.3.lib;vtkViewsCore-9.3.lib;vtkViewsInfovis-9.3.lib;vtksys-9.3.lib;TKernel.lib;TKBRep.lib;TKSTEP.lib;TKTopAlgo.lib;TKXDESTEP.LIB;TKXSBASE.LIB;TKMesh.lib;TKMath.lib;TKGeomBase.lib;TKG3D.lib;TKXCAF.lib;TKLCAF.lib;TKBinXCAF.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\comx_sdk.node\dependences\windows\vtk\9.3\lib;$(OCC)win64\vc14\lib\;C:\Users\ZhangXK\Downloads\gts-master\src;C:\Users\ZhangXK\Downloads\glib-dev_2.26.1-1_win64\lib</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>
+      </AdditionalIncludeDirectories>
+      <DisableSpecificWarnings>4819</DisableSpecificWarnings>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>vtkChartsCore-9.3.lib;vtkCommonColor-9.3.lib;vtkCommonCore-9.3.lib;vtkCommonDataModel-9.3.lib;vtkCommonExecutionModel-9.3.lib;vtkCommonMath-9.3.lib;vtkCommonSystem-9.3.lib;vtkCommonTransforms-9.3.lib;vtkFiltersCore-9.3.lib;vtkFiltersGeneral-9.3.lib;vtkFiltersGeometry-9.3.lib;vtkFiltersHybrid-9.3.lib;vtkFiltersModeling-9.3.lib;vtkFiltersSources-9.3.lib;vtkFiltersStatistics-9.3.lib;vtkImagingCore-9.3.lib;vtkImagingFourier-9.3.lib;vtkImagingGeneral-9.3.lib;vtkImagingHybrid-9.3.lib;vtkImagingMath-9.3.lib;vtkImagingSources-9.3.lib;vtkInteractionStyle-9.3.lib;vtkInteractionWidgets-9.3.lib;vtkIOGeometry-9.3.lib;vtkIOImage-9.3.lib;vtkIOLegacy-9.3.lib;vtkIOPLY-9.3.lib;vtkIOSQL-9.3.lib;vtkIOTecplotTable-9.3.lib;vtkRenderingAnnotation-9.3.lib;vtkRenderingContext2D-9.3.lib;vtkRenderingContextOpenGL2-9.3.lib;vtkRenderingCore-9.3.lib;vtkRenderingFreeType-9.3.lib;vtkRenderingGL2PSOpenGL2-9.3.lib;vtkRenderingImage-9.3.lib;vtkRenderingLabel-9.3.lib;vtkRenderingLOD-9.3.lib;vtkRenderingOpenGL2-9.3.lib;vtkRenderingVolume-9.3.lib;vtkRenderingVolumeOpenGL2-9.3.lib;vtkViewsContext2D-9.3.lib;vtkViewsCore-9.3.lib;vtkViewsInfovis-9.3.lib;vtksys-9.3.lib;TKernel.lib;TKBRep.lib;TKSTEP.lib;TKTopAlgo.lib;TKXDESTEP.LIB;TKXSBASE.LIB;TKMesh.lib;TKMath.lib;TKGeomBase.lib;TKG3D.lib;TKXCAF.lib;TKLCAF.lib;TKBinXCAF.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\VTK\lib;D:\OCC\opencascade-7.5.0\win64\vc14\lib\;C:\Users\ZhangXK\Downloads\gts-master\src;C:\Users\ZhangXK\Downloads\glib-dev_2.26.1-1_win64\lib</AdditionalLibraryDirectories>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="vtk001.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
