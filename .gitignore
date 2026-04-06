@@ -1,41 +1,90 @@
-# Prerequisites
-*.d
+# ==============================================================================
+# Visual Studio 配置文件与缓存
+# ==============================================================================
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.dbmdl
+*.vc.db
+*.vc.db-shm
+*.vc.db-wal
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# ==============================================================================
+# 编译输出目录 (Visual Studio 默认)
+# ==============================================================================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+build/
+out/
 
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
+# ==============================================================================
+# C++ 编译中间文件与产物
+# ==============================================================================
+*.ipdb
+*.iobj
+*.tlog
 *.ilk
-
-# Debugger Files
+*.meta
+*.obj
+*.pch
 *.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
+*.idb
 *.lib
-
-# Executables
+*.exp
+*.res
+*.rc.res
 *.exe
-*.out
-*.app
+*.dll
+*.so
+*.a
+*.o
 
-# debug information files
-*.dwo
+# ==============================================================================
+# CMake 临时文件
+# ==============================================================================
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+.cmake/
+
+# ==============================================================================
+# Qt 自动生成文件
+# ==============================================================================
+*.pro.user
+*.pro.user.*
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile*
+*build-*
+.qmake.stash
+
+# ==============================================================================
+# 操作系统与杂项
+# ==============================================================================
+Thumbs.db
+ehthumbs.db
+.DS_Store
+*.bak
+*.swp
+*~
