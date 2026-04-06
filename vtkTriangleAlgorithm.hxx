@@ -297,7 +297,7 @@ vtkSmartPointer<vtkPolyData> dvtkGetLines(vtkSmartPointer<vtkPolyData> inputPoly
 {
         if (bOnlyBorder)
         {
-                // Ê¹ÓÃ vtkExtractEdges ÌáÈ¡±ß½ç
+                // Ê¹ï¿½ï¿½ vtkExtractEdges ï¿½ï¿½È¡ï¿½ß½ï¿½
                 vtkSmartPointer<vtkFeatureEdges> featureEdges = vtkSmartPointer<vtkFeatureEdges>::New();
                 featureEdges->SetInputData(inputPolyData);
                 featureEdges->BoundaryEdgesOn();
@@ -337,7 +337,7 @@ void TravelVtkTriangle(vtkSmartPointer<vtkPolyData> trianglePolyData, F func)
                 vtkIdType npts;
                 const vtkIdType* pts;
                 cells->GetCellAtId(index, npts, pts);
-                // ÕâÀïnptsÊÇµ±Ç°µ¥Ôª¸ñÖÐµãµÄÊýÁ¿£¬ptsÊÇÒ»¸öÊý×é£¬°üº¬ÁËµãµÄË÷Òý
+                // ï¿½ï¿½ï¿½ï¿½nptsï¿½Çµï¿½Ç°ï¿½ï¿½Ôªï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ptsï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½é£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
                 assert(3 == npts);
                 
@@ -357,7 +357,7 @@ void TravelVtkLines(vtkSmartPointer<vtkPolyData> linesPolyData, F func)
                 vtkIdType npts;
                 const vtkIdType* pts;
                 lines->GetCellAtId(beid, npts, pts);
-                // ÕâÀïnptsÊÇµ±Ç°µ¥Ôª¸ñÖÐµãµÄÊýÁ¿£¬ptsÊÇÒ»¸öÊý×é£¬°üº¬ÁËµãµÄË÷Òý
+                // ï¿½ï¿½ï¿½ï¿½nptsï¿½Çµï¿½Ç°ï¿½ï¿½Ôªï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ptsï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½é£¬ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
                 assert(2 == npts);
                 double p[3];
@@ -593,17 +593,17 @@ inline void generateRawContextFromVtkPolyData(vtkSmartPointer<vtkPolyData> polyD
         side_suggest = sqrt(total_area / 300) * 1.519271;
 }
 
-// ¼ÆËãÏòÁ¿µÄÄ£
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£
 double vectorMagnitude(double v[3]) {
         return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
 }
 
-// ¼ÆËãÁ½¸öÏòÁ¿µÄµã»ý
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½ï¿½
 double dotProduct(double v1[3], double v2[3]) {
         return v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
 }
 
-// ¼ÆËãÁ½¸öÏòÁ¿µÄ¼Ð½Ç£¨ÒÔ»¡¶ÈÎªµ¥Î»£©
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼Ð½Ç£ï¿½ï¿½Ô»ï¿½ï¿½ï¿½Îªï¿½ï¿½Î»ï¿½ï¿½
 double angleBetweenVectors(double v1[3], double v2[3]) {
         double dotProd = dotProduct(v1, v2);
         double magV1 = vectorMagnitude(v1);
@@ -611,7 +611,7 @@ double angleBetweenVectors(double v1[3], double v2[3]) {
         return std::acos(dotProd / (magV1 * magV2));
 }
 
-// ¼ÆËãÈý½ÇÐÎ¶¥µãÄÚ½Ç
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¶ï¿½ï¿½ï¿½ï¿½Ú½ï¿½
 void calculateVtkTriangleAngles(vtkPolyData* polydata, vtkIdType id0, vtkIdType id1, vtkIdType id2, double &angle0, double &angle1, double &angle2) {
         vtkPoints* points = polydata->GetPoints();
         double p0[3], p1[3], p2[3];
@@ -635,7 +635,7 @@ void calculateVtkTriangleAngles(vtkPolyData* polydata, vtkIdType id0, vtkIdType 
         angle2 = angle2 * 180.0 / 3.1415926;
 }
 
-// ¼ÆËãÈý½ÇÐÎ¶¥µãÄÚ½Ç
+// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î¶ï¿½ï¿½ï¿½ï¿½Ú½ï¿½
 void calculateRawTriangleAngles(dvtk_raw_triangle_context_t &context, vtkIdType id0, vtkIdType id1, vtkIdType id2, double &angle0, double &angle1, double &angle2) {
         
         double p0[3] = { context.points[id0].x, context.points[id0].y, context.points[id0].z };

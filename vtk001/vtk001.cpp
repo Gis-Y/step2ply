@@ -17,6 +17,7 @@ VTK_MODULE_INIT(vtkInteractionStyle);
 #include <TopoDS_Shell.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopoDS.hxx>
+#include <iomanip>  // 用于std::setprecision
 
 #include <STEPControl_Controller.hxx> 
 #include <STEPControl_Writer.hxx> 
@@ -112,6 +113,9 @@ using namespace std;
 #include "../dcip_ply_io.hxx"
 
 using namespace dcip_ply;
+
+inline std::string generateSTLFilename(const std::string& plyFilename);
+inline bool writeTrianglePartToSTL(const std::string& filename, const triangle_part_t& mesh);
 
 extern int TransStep2PLYWrap(int argc, char** argv);
 
@@ -457,19 +461,21 @@ inline int TestReadPly(const string& filename)
     return 0;
 }
 
-inline bool transStepToPLY(const std::string& strFilepathStep, const std::string& strFilepathPly, bool bTestMode);
+inline bool transStepToPLY(const std::string& strFilepathStep, const std::string& strFilepathPly, bool bTestMode, bool alsoSTL = false);
 
 int TransStep2PLYWrap(int argc, char** argv)
 {
     std::string inputFile;
     std::string outputFile;
     bool isTestMode = false;
+    bool alsoSTL = false;
 
-    if (!processCommandLine(argc, argv, inputFile, outputFile, isTestMode)) {
+    // 使用扩展的命令行参数处理
+    if (!processCommandLineExtended(argc, argv, inputFile, outputFile, isTestMode, alsoSTL)) {
         return 1;
     }
 
-    bool result = transStepToPLY(inputFile, outputFile, isTestMode);
+    bool result = transStepToPLY(inputFile, outputFile, isTestMode, alsoSTL);
     if (result) {
         std::cout << "Conversion successful!" << std::endl;
 
@@ -482,7 +488,7 @@ int TransStep2PLYWrap(int argc, char** argv)
     return 0;
 }
 
-inline bool transStepToPLY(const std::string& strFilepathStep, const std::string& strFilepathPly, bool bTestMode) {
+inline bool transStepToPLY(const std::string& strFilepathStep, const std::string& strFilepathPly, bool bTestMode, bool alsoSTL) {
     struct tmp_t {
     private:
         bool _test_mode;
@@ -521,6 +527,20 @@ inline bool transStepToPLY(const std::string& strFilepathStep, const std::string
         return false;
     }
 
+    // 如果需要生成STL网格文件
+    if (alsoSTL) {
+        std::string stlFilename = generateSTLFilename(strFilepathPly);
+        bool stlWriteStatus = writeTrianglePartToSTL(stlFilename, mesh);
+        
+        if (stlWriteStatus) {
+            std::cout << "STL mesh file generated: " << stlFilename << std::endl;
+            std::cout << "STL vertices: " << (mesh.points.size() / 3) << std::endl;
+            std::cout << "STL triangles: " << (mesh.triangles.size() / 3) << std::endl;
+        } else {
+            std::cout << "Warning: Failed to write STL mesh file." << std::endl;
+        }
+    }
+
     if (!bTestMode) return true;
 
     // 创建映射器和演员
@@ -529,7 +549,7 @@ inline bool transStepToPLY(const std::string& strFilepathStep, const std::string
 
     vtkSmartPointer<vtkActor> actor = vtkSmartPointer<vtkActor>::New();
     actor->SetMapper(mapper);
-    //actor->GetProperty()->SetRepresentationToWireframe();
+    actor->GetProperty()->SetRepresentationToWireframe();
 
     // 设置 VTK 渲染器
     vtkSmartPointer<vtkRenderer> renderer = vtkSmartPointer<vtkRenderer>::New();
@@ -594,6 +614,65 @@ void extractDataFromVtkAppendPolyData(vtkAppendPolyData* appendPolyData, triangl
             }
         }
     }
+}
+
+// 生成STL文件名的辅助函数
+inline std::string generateSTLFilename(const std::string& plyFilename) {
+    size_t lastDot = plyFilename.find_last_of('.');
+    std::string baseName = (lastDot != std::string::npos) ? 
+                          plyFilename.substr(0, lastDot) : plyFilename;
+    return baseName + "_mesh.stl";
+}
+
+// 从triangle_part_t直接生成STL文件
+inline bool writeTrianglePartToSTL(const std::string& filename, const triangle_part_t& mesh) {
+    std::ofstream outfile(filename);
+    if (!outfile) return false;
+
+    outfile << "solid EncryptedMesh" << std::endl;
+    
+    // 遍历所有三角形
+    for (size_t i = 0; i < mesh.triangles.size(); i += 3) {
+        int idx1 = mesh.triangles[i];
+        int idx2 = mesh.triangles[i + 1];
+        int idx3 = mesh.triangles[i + 2];
+        
+        // 获取三个顶点坐标
+        float x1 = mesh.points[idx1 * 3], y1 = mesh.points[idx1 * 3 + 1], z1 = mesh.points[idx1 * 3 + 2];
+        float x2 = mesh.points[idx2 * 3], y2 = mesh.points[idx2 * 3 + 1], z2 = mesh.points[idx2 * 3 + 2];
+        float x3 = mesh.points[idx3 * 3], y3 = mesh.points[idx3 * 3 + 1], z3 = mesh.points[idx3 * 3 + 2];
+        
+        // 计算法向量
+        float v1x = x2 - x1, v1y = y2 - y1, v1z = z2 - z1;
+        float v2x = x3 - x1, v2y = y3 - y1, v2z = z3 - z1;
+        float nx = v1y * v2z - v1z * v2y;
+        float ny = v1z * v2x - v1x * v2z;
+        float nz = v1x * v2y - v1y * v2x;
+        
+        // 归一化法向量
+        float len = sqrt(nx*nx + ny*ny + nz*nz);
+        if (len > 1e-10) {
+            nx /= len; ny /= len; nz /= len;
+        } else {
+            nx = 0.0f; ny = 0.0f; nz = 1.0f;
+        }
+        
+        outfile << "  facet normal " << std::fixed << std::setprecision(6) 
+                << nx << " " << ny << " " << nz << std::endl;
+        outfile << "    outer loop" << std::endl;
+        outfile << "      vertex " << std::fixed << std::setprecision(6)
+                << x1 << " " << y1 << " " << z1 << std::endl;
+        outfile << "      vertex " << std::fixed << std::setprecision(6)
+                << x2 << " " << y2 << " " << z2 << std::endl;
+        outfile << "      vertex " << std::fixed << std::setprecision(6)
+                << x3 << " " << y3 << " " << z3 << std::endl;
+        outfile << "    endloop" << std::endl;
+        outfile << "  endfacet" << std::endl;
+    }
+    
+    outfile << "endsolid EncryptedMesh" << std::endl;
+    outfile.close();
+    return true;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////

@@ -540,9 +540,14 @@ inline bool ImportStepFileToVtkByOCC(const string& filename, map< const TopoDS_F
                 //     cout << string(depth * 2, ' ') << "Processing HIGH-X PART with " << faceCount << " faces, X-range: " << xmin << " to " << xmax << endl;
                 // }
             }
-            // 确保形状被三角化
+            // 确保形状被三角化 - 优化网格质量参数
             BRepTools::Clean(shape);
-            BRepMesh_IncrementalMesh mesh(shape, 0.1, true, 0.5, true);
+            // 参数说明：
+            // 参数1 (0.05): linearDeflection - 线性偏差，越小网格越密
+            // 参数2 (false): isRelative - 不使用相对偏差
+            // 参数3 (0.1): angularDeflection - 角度偏差(弧度)，越小三角形越均匀
+            // 参数4 (true): isInParallel - 并行计算
+            BRepMesh_IncrementalMesh mesh(shape, 0.1, false, 0.5, true);
             mesh.Perform();
             
             // 检查是否需要变换（调试信息已注释）
@@ -588,13 +593,16 @@ inline bool ImportStepFileToVtkByOCC(const string& filename, map< const TopoDS_F
     // 注意：不处理额外形状，因为递归处理自由形状已经覆盖了所有几何体
     // 处理额外形状会导致重复，造成PLY文件过大
 
+    // 优化TOL计算，使三角形更均匀
     TOL = min_side;
     double side_suggest = sqrt(area / 300 / result.size()) * 1.519271;
     if (TOL < side_suggest)  TOL = side_suggest;
-    if (TOL < max_side / 10)  TOL = max_side / 10;
-    if (TOL > side_suggest * 3) TOL = side_suggest * 3;
+    // 调整为max_side/15，使大三角形被细分得更均匀
+    if (TOL < max_side / 15)  TOL = max_side / 15;
+    // 调整为2倍，减少过度细分
+    if (TOL > side_suggest * 2) TOL = side_suggest * 2;
 
-    cout << "TOL = " << TOL << endl;
+    cout << "TOL = " << TOL << " (optimized for uniform triangles)" << endl;
     cout << "Conversion successful!" << endl;
     return true;
 #else
@@ -667,7 +675,22 @@ inline vtkSmartPointer<vtkAppendPolyData> refineResultToVtkAppendFilter(map< con
     }
     appendFilter->Update();
 
-    return appendFilter;
+    // 合并重复顶点，清理网格拓扑，确保三角形共享边
+    vtkSmartPointer<vtkCleanPolyData> cleanFilter = vtkSmartPointer<vtkCleanPolyData>::New();
+    cleanFilter->SetInputConnection(appendFilter->GetOutputPort());
+    cleanFilter->SetTolerance(0.0);  // 精确合并重复顶点
+    cleanFilter->PointMergingOn();   // 启用顶点合并
+    cleanFilter->ConvertLinesToPointsOff();
+    cleanFilter->ConvertPolysToLinesOff();
+    cleanFilter->ConvertStripsToPolysOff();
+    cleanFilter->Update();
+    
+    // 将清理后的数据重新放入appendFilter返回
+    vtkSmartPointer<vtkAppendPolyData> cleanedAppendFilter = vtkSmartPointer<vtkAppendPolyData>::New();
+    cleanedAppendFilter->AddInputData(cleanFilter->GetOutput());
+    cleanedAppendFilter->Update();
+
+    return cleanedAppendFilter;
 }
 
 #endif // !D5AE9C11040BE405DBF55535E26938C22

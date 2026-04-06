@@ -2,11 +2,11 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
-    <LocalDebuggerCommandArguments>--compare-bbox D:/5-29-ply/step2ply/engine.stp  D:/5-29-ply/step2ply/engine.stp.ply</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArguments>--compare-bbox D:/stepdata/zhuanxiangjia.stp  D:/stepdata/zhuanxiangjia.ply</LocalDebuggerCommandArguments>
     <LocalDebuggerEnvironment>PATH=D:\dciplocal\comx_sdk.node\dependences\windows\occt\7.5\win64\vc14\bin;D:\dciplocal\comx_sdk.node\dependences\windows\vtk\9.3\bin;%PATH%</LocalDebuggerEnvironment>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <LocalDebuggerCommandArguments>-i D:/5-29-ply/step2ply/engine.stp  -o D:/5-29-ply/step2ply/engine.stp.ply</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArguments>-i D:/stepdata/zhuanxiangjia.stp  -o D:/stepdata/zhuanxiangjia.stp.ply -t</LocalDebuggerCommandArguments>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
     <LocalDebuggerEnvironment>PATH=D:\dciplocal\comx_sdk.node\dependences\windows\occt\7.5\win64\vc14\bin;D:\dciplocal\comx_sdk.node\dependences\windows\vtk\9.3\bin;%PATH%</LocalDebuggerEnvironment>
   </PropertyGroup>
